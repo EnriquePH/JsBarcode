@@ -55,9 +55,12 @@ if [[ $DEV -eq 1 ]]; then
   info "Running $PKG $SRC_VERSION from source"
   LOAD="pkgload::load_all('.', quiet = TRUE)"
 else
-  INSTALLED=$(Rscript -e "cat(tryCatch(as.character(packageVersion('$PKG')), error = function(e) ''))")
+  INSTALLED=$(Rscript -e "cat(tryCatch(as.character(packageVersion('$PKG')),
+    error = function(e) ''))")
   # Exit status 1 from R means the installed version is older than the source
-  if [[ -z "$INSTALLED" ]] || ! Rscript -e "quit(status = as.integer(package_version('$INSTALLED') < package_version('$SRC_VERSION')))"; then
+  OLDER="package_version('$INSTALLED') < package_version('$SRC_VERSION')"
+  if [[ -z "$INSTALLED" ]] ||
+    ! Rscript -e "quit(status = as.integer($OLDER))"; then
     info "Installing $PKG $SRC_VERSION (installed: ${INSTALLED:-none})"
     Rscript -e "devtools::install(quiet = TRUE, upgrade = FALSE)"
   else

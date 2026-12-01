@@ -2,10 +2,13 @@
 # (c) JSBARCODE 2026
 # Release the JsBarcode R package.
 #
-# Usage: scripts/release.sh [current|patch|minor|major|X.Y.Z] [--dry-run] [--yes]
+# Usage: scripts/release.sh [current|patch|minor|major|X.Y.Z]
+#                           [--dry-run] [--yes]
 #
 #   current  release the version already in DESCRIPTION (default)
-#   patch    0.1.0 -> 0.1.1      minor  0.1.0 -> 0.2.0      major  0.1.0 -> 1.0.0
+#   patch    0.1.0 -> 0.1.1
+#   minor    0.1.0 -> 0.2.0
+#   major    0.1.0 -> 1.0.0
 #   X.Y.Z    release exactly this version
 #
 # Steps: preflight checks -> set Version and NEWS header -> make check ->
@@ -58,21 +61,25 @@ esac
 TAG="v$VERSION"
 DEV_VERSION="$VERSION.9000"
 
-# --- Preflight --------------------------------------------------------------
+# --- Preflight ---------------------------------------------------------------
 info "Preflight checks"
 command -v gh >/dev/null || die "GitHub CLI 'gh' not found"
-gh auth status >/dev/null 2>&1 || die "'gh' is not authenticated (run: gh auth login)"
-[[ "$(git rev-parse --abbrev-ref HEAD)" == "main" ]] || die "Not on branch main"
+gh auth status >/dev/null 2>&1 ||
+  die "'gh' is not authenticated (run: gh auth login)"
+[[ "$(git rev-parse --abbrev-ref HEAD)" == "main" ]] ||
+  die "Not on branch main"
 [[ -z "$(git status --porcelain)" ]] || die "Working tree is not clean"
 git fetch --quiet --tags origin
 [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] \
   || die "main is not in sync with origin/main"
-git rev-parse -q --verify "refs/tags/$TAG" >/dev/null && die "Tag $TAG already exists"
+git rev-parse -q --verify "refs/tags/$TAG" >/dev/null &&
+  die "Tag $TAG already exists"
 
 NEWS_TOP=$(grep -m1 '^# ' NEWS.md || true)
 case "$NEWS_TOP" in
   "# $PKG (development version)"|"# $PKG $VERSION") ;;
-  *) die "NEWS.md must start with '# $PKG (development version)' or '# $PKG $VERSION' (found: '$NEWS_TOP')" ;;
+  *) die "NEWS.md must start with '# $PKG (development version)'" \
+       "or '# $PKG $VERSION' (found: '$NEWS_TOP')" ;;
 esac
 
 echo "   package:  $PKG"
@@ -86,16 +93,16 @@ if [[ $ASSUME_YES -eq 0 && $DRY_RUN -eq 0 ]]; then
   [[ "$answer" =~ ^[yY]$ ]] || die "Aborted"
 fi
 
-# --- Set release version ----------------------------------------------------
+# --- Set release version -----------------------------------------------------
 info "Setting version $VERSION"
 run sed -i "s/^Version: .*/Version: $VERSION/" DESCRIPTION
 run sed -i "1s/^# $PKG (development version)$/# $PKG $VERSION/" NEWS.md
 
-# --- Check --------------------------------------------------------------------
+# --- Check -------------------------------------------------------------------
 info "Running make check"
 run make check
 
-# --- Commit, tag, push ------------------------------------------------------
+# --- Commit, tag, push -------------------------------------------------------
 info "Committing and tagging $TAG"
 if [[ -n "$(git status --porcelain)" || $DRY_RUN -eq 1 ]]; then
   run git add DESCRIPTION NEWS.md man NAMESPACE
@@ -104,7 +111,7 @@ fi
 run git tag -a "$TAG" -m "$PKG $VERSION"
 run git push origin main "$TAG"
 
-# --- GitHub release -----------------------------------------------------------
+# --- GitHub release ----------------------------------------------------------
 info "Creating GitHub release $TAG"
 NOTES=$(awk -v h="# $PKG $VERSION" '
   $0 == h {on = 1; next}
@@ -113,13 +120,15 @@ NOTES=$(awk -v h="# $PKG $VERSION" '
 [[ $DRY_RUN -eq 1 && -z "$NOTES" ]] && NOTES="(notes from NEWS.md)"
 [[ -n "$NOTES" ]] || die "No NEWS.md section found for $VERSION"
 if [[ $DRY_RUN -eq 1 ]]; then
-  printf '   [dry-run] gh release create %s --title "%s %s" --notes <<EOF\n%s\nEOF\n' \
-    "$TAG" "$PKG" "$VERSION" "$NOTES"
+  printf '   [dry-run] gh release create %s --title "%s %s" --notes' \
+    "$TAG" "$PKG" "$VERSION"
+  printf ' <<EOF\n%s\nEOF\n' "$NOTES"
 else
-  gh release create "$TAG" --title "$PKG $VERSION" --notes "$NOTES" --verify-tag
+  gh release create "$TAG" --title "$PKG $VERSION" --notes "$NOTES" \
+    --verify-tag
 fi
 
-# --- Back to development --------------------------------------------------------
+# --- Back to development -----------------------------------------------------
 info "Bumping to development version $DEV_VERSION"
 run sed -i "s/^Version: .*/Version: $DEV_VERSION/" DESCRIPTION
 if [[ $DRY_RUN -eq 1 ]]; then
@@ -132,7 +141,8 @@ run git add DESCRIPTION NEWS.md
 run git commit -m "Begin development of $PKG $DEV_VERSION"
 run git push origin main
 
-REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null || echo "<owner>/<repo>")
+REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null ||
+  echo "<owner>/<repo>")
 info "Done: $PKG $VERSION released"
 echo "   release: https://github.com/$REPO/releases/tag/$TAG"
 echo "   actions: https://github.com/$REPO/actions (pkgdown redeploys gh-pages)"

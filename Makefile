@@ -9,11 +9,12 @@ PORT   ?= 8208
 JSVER  ?= $(shell curl -s https://registry.npmjs.org/jsbarcode/latest | sed -n 's/.*"version":"\([^"]*\)".*/\1/p')
 
 .DEFAULT_GOAL := help
-.PHONY: help all document test check lint build install run run-dev site site-preview update-js release clean
+.PHONY: help all document test check lint build install run run-dev site \
+	site-preview update-js release clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
-		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-13s\033[0m %s\n", $$1, $$2}'
+		awk 'BEGIN {FS=":.*?## "} {printf "  \033[36m%-13s\033[0m %s\n", $$1, $$2}'
 
 all: document lint test check ## document + lint + test + check
 
@@ -47,21 +48,28 @@ site: document ## Build the pkgdown site into docs/
 site-preview: ## Open the built site in the browser
 	$(R) -e 'pkgdown::preview_site()'
 
+JSLIB = inst/htmlwidgets/lib/jsbarcode-$(JSVER)
+
 update-js: ## Vendor the latest JsBarcode from npm (or JSVER=x.y.z)
 	@test -n "$(JSVER)" || (echo "Could not resolve JsBarcode version" && exit 1)
 	@echo "Vendoring JsBarcode $(JSVER)"
 	tmp=$$(mktemp -d) && \
-	curl -sL https://registry.npmjs.org/jsbarcode/-/jsbarcode-$(JSVER).tgz | tar -xz -C $$tmp && \
+	curl -sL https://registry.npmjs.org/jsbarcode/-/jsbarcode-$(JSVER).tgz | \
+		tar -xz -C $$tmp && \
 	rm -rf inst/htmlwidgets/lib/jsbarcode-* && \
-	mkdir -p inst/htmlwidgets/lib/jsbarcode-$(JSVER) && \
-	cp $$tmp/package/dist/JsBarcode.all.min.js inst/htmlwidgets/lib/jsbarcode-$(JSVER)/ && \
-	cp $$tmp/package/MIT-LICENSE.txt inst/htmlwidgets/lib/jsbarcode-$(JSVER)/LICENSE && \
+	mkdir -p $(JSLIB) && \
+	cp $$tmp/package/dist/JsBarcode.all.min.js $(JSLIB)/ && \
+	cp $$tmp/package/MIT-LICENSE.txt $(JSLIB)/LICENSE && \
 	rm -rf $$tmp
-	sed -i -E 's/(version: ).*/\1$(JSVER)/; s#(src: htmlwidgets/lib/jsbarcode-).*#\1$(JSVER)#' inst/htmlwidgets/JsBarcode.yaml
-	sed -i -E 's/"[0-9]+\.[0-9]+\.[0-9]+"\)$$/"$(JSVER)")/' tests/testthat/test-JsBarcode.R
-	@echo "Done. Update README.md, NEWS.md and barcode_formats if needed, then run 'make check'."
+	sed -i -E -e 's/(version: ).*/\1$(JSVER)/' \
+		-e 's#(src: htmlwidgets/lib/jsbarcode-).*#\1$(JSVER)#' \
+		inst/htmlwidgets/JsBarcode.yaml
+	sed -i -E 's/"[0-9]+\.[0-9]+\.[0-9]+"\)$$/"$(JSVER)")/' \
+		tests/testthat/test-JsBarcode.R
+	@echo "Done. Update README.md, NEWS.md and barcode_formats if needed,"
+	@echo "then run 'make check'."
 
-release: ## Release: tag, push, GitHub release (BUMP=current|patch|minor|major|X.Y.Z, ARGS=--dry-run)
+release: ## Tag, push, GitHub release (BUMP=patch|minor|X.Y.Z…, ARGS=--dry-run)
 	scripts/release.sh $(or $(BUMP),current) $(ARGS)
 
 clean: ## Remove build artefacts

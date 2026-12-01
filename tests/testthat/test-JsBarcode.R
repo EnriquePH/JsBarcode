@@ -34,7 +34,7 @@ test_that("extra options in ... are passed through and can override", {
   expect_identical(w$x$options$fontSize, 30)
 })
 
-test_that("JS options that prefix R argument names are not partially matched", {
+test_that("JS options prefixing R argument names are not partially matched", {
   w <- JsBarcode("A", font = "serif", text = "t", textAlign = "left")
   expect_identical(w$x$options$font, "serif")
   expect_identical(w$x$options$fontSize, 20)
