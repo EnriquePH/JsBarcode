@@ -1,3 +1,4 @@
+# (c) JSBARCODE 2026
 format_row <- function(format, name, family, type, character_set, length,
                        check_digit, description, typical_use, example) {
   data.frame(

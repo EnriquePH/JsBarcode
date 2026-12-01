@@ -1,3 +1,4 @@
+# (c) JSBARCODE 2026
 # Run with: shiny::runApp(system.file("examples/shiny", package = "JsBarcode"))
 library(shiny)
 library(JsBarcode)

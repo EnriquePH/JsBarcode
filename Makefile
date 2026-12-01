@@ -1,3 +1,4 @@
+# (c) JSBARCODE 2026
 # Development tasks for the JsBarcode R package.
 # Run `make help` to list targets.
 

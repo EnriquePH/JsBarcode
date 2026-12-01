@@ -1,3 +1,4 @@
+# (c) JSBARCODE 2026
 library(testthat)
 library(JsBarcode)
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# (c) JSBARCODE 2026
 # Release the JsBarcode R package.
 #
 # Usage: scripts/release.sh [current|patch|minor|major|X.Y.Z] [--dry-run] [--yes]

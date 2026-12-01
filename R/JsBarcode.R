@@ -1,3 +1,4 @@
+# (c) JSBARCODE 2026
 #' Create a barcode widget
 #'
 #' Renders a barcode as an SVG using the

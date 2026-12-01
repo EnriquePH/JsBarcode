@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# (c) JSBARCODE 2026
 # Launch the JsBarcode Shiny demo app.
 #
 # Usage: scripts/run-app.sh [--dev] [--port N] [--host H] [--browser]
