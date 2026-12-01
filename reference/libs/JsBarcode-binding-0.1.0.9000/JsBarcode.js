@@ -1,3 +1,4 @@
+// (c) JSBARCODE 2026
 HTMLWidgets.widget({
 
   name: 'JsBarcode',
