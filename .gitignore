@@ -9,3 +9,6 @@ inst/doc
 # Working notes, kept on disk only
 .claude/
 dev/PLAN.md
+
+# Vignettes as PDF (make pdf): local copies only
+/pdf/

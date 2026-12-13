@@ -12,3 +12,4 @@
 ^scripts$
 ^vignettes/articles$
 ^\.lintr$
+^pdf$
