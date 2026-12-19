@@ -1,4 +1,5 @@
-// (c) JSBARCODE 2026
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Enrique Pérez Herrero
 HTMLWidgets.widget({
 
   name: 'JsBarcode',
