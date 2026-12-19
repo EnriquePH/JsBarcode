@@ -1,5 +1,9 @@
 # JsBarcode (development version)
 
+* The sources follow REUSE 3.3: SPDX headers with the holder of `LICENSE`,
+  `LICENSES/`, `REUSE.toml` (the bundled JsBarcode keeps Johan Lindell's
+  MIT notice) and `reuse lint` in `make lint` and CI.
+
 * Hex logo (`man/figures/logo.svg`): "JsBarcode" encoded as CODE128 by the
   bundled library. Shown in the README and on the pkgdown site.
 

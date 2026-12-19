@@ -1,4 +1,5 @@
-# (c) JSBARCODE 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
 test_that("JsBarcode() returns an htmlwidget with the expected payload", {
   w <- JsBarcode("Hello")
   expect_s3_class(w, "htmlwidget")

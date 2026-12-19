@@ -1,0 +1,18 @@
+version = 1
+
+[[annotations]]
+path = [
+  ".Rbuildignore", ".gitignore", ".lintr", "DESCRIPTION", "LICENSE",
+  "NAMESPACE", "JsBarcode.Rproj", "_pkgdown.yml", "**.md", "man/**",
+  "pkgdown/**", "vignettes/**", "inst/htmlwidgets/JsBarcode.yaml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Enrique Pérez Herrero"
+SPDX-License-Identifier = "MIT"
+
+# Vendored JsBarcode library.
+[[annotations]]
+path = "inst/htmlwidgets/lib/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2016 Johan Lindell"
+SPDX-License-Identifier = "MIT"

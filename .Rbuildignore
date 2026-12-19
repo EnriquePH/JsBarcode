@@ -13,3 +13,5 @@
 ^vignettes/articles$
 ^\.lintr$
 ^pdf$
+^REUSE\.toml$
+^LICENSES$

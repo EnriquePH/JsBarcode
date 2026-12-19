@@ -1,4 +1,5 @@
-# (c) JSBARCODE 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
 format_row <- function(format, name, family, type, character_set, length,
                        check_digit, description, typical_use, example) {
   data.frame(

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# (c) JSBARCODE 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
 # Launch the JsBarcode Shiny demo app.
 #
 # Usage: scripts/run-app.sh [--dev] [--port N] [--host H] [--browser]

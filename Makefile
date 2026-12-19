@@ -1,4 +1,5 @@
-# (c) JSBARCODE 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
 # Development tasks for the JsBarcode R package.
 # Run `make help` to list targets.
 
@@ -24,8 +25,9 @@ document: ## Regenerate man/ and NAMESPACE with roxygen2
 test: ## Run the testthat suite
 	$(R) -e 'devtools::test(stop_on_failure = TRUE)'
 
-lint: ## Lint the package with lintr (config in .lintr; fails on any lint)
+lint: ## Lint with lintr (config in .lintr) and check REUSE compliance
 	LINTR_ERROR_ON_LINT=true $(R) -e 'print(lintr::lint_package())'
+	uvx reuse lint -q
 
 check: document ## Full R CMD check (fails on warnings)
 	$(R) -e 'devtools::check(document = FALSE, error_on = "warning")'

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# (c) JSBARCODE 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
 # Release the JsBarcode R package.
 #
 # Usage: scripts/release.sh [current|patch|minor|major|X.Y.Z]

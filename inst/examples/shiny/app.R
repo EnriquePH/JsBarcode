@@ -1,4 +1,5 @@
-# (c) JSBARCODE 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
 # Run with: shiny::runApp(system.file("examples/shiny", package = "JsBarcode"))
 library(shiny)
 library(JsBarcode)
