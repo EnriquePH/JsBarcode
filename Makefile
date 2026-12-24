@@ -76,3 +76,7 @@ release: ## Tag, push, GitHub release (BUMP=patch|minor|X.Y.Z…, ARGS=--dry-run
 
 clean: ## Remove build artefacts
 	rm -rf docs $(PKG)_*.tar.gz $(PKG).Rcheck
+
+.PHONY: version
+version:  ## Print the version of the package
+	@echo $(VER)
